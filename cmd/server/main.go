@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/fleetagent/inventory-service/internal/handler"
+	"github.com/fleetagent/inventory-service/internal/logger"
 	"github.com/gin-gonic/gin"
 )
 
@@ -24,6 +25,6 @@ func main() {
 	if port == "" {
 		port = "3003"
 	}
-	log.Printf("Inventory service starting on :%s", port)
+	logger.Info("inventory service starting", "port", port)
 	log.Fatal(r.Run(":" + port))
 }
